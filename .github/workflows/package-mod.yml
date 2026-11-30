@@ -1,0 +1,43 @@
+name: Package Yukari storyteller mod
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate required mod files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f YukariYakumo-RimWorld/About/About.xml
+          test -f YukariYakumo-RimWorld/LoadFolders.xml
+          test -f YukariYakumo-RimWorld/1.6/Defs/Storyteller/Storyteller_Yukari.xml
+          test -f YukariYakumo-RimWorld/1.6/Textures/UI/Storytellers/YukariLarge.png
+          test -f YukariYakumo-RimWorld/1.6/Textures/UI/Storytellers/YukariTiny.png
+          if find YukariYakumo-RimWorld -type f \\( -name '*.dll' -o -name '*.pdb' \\) | grep -q .; then
+            echo "::error::Unexpected compiled assembly found in XML-only mod."
+            exit 1
+          fi
+
+      - name: Create installable ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd YukariYakumo-RimWorld
+          zip -qr ../YukariYakumo_RimWorld_1.6_XML_Storyteller.zip .
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YukariYakumo_RimWorld_1.6_XML_Storyteller
+          path: YukariYakumo_RimWorld_1.6_XML_Storyteller.zip
+          if-no-files-found: error
+          retention-days: 30
