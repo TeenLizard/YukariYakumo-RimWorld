@@ -10,20 +10,30 @@ namespace YukariYakumo
     {
         protected override bool CanFireNowSub(IncidentParms parms)
         {
-            return base.CanFireNowSub(parms) && parms.target is Map;
+            Map map = parms.target as Map;
+            if (!base.CanFireNowSub(parms) || map == null ||
+                DefDatabase<ThingDef>.GetNamedSilentFail("Yukari_GapPortal") == null)
+                return false;
+
+            IntVec3 testCell = CellFinder.RandomCell(map);
+            IntVec3 spawnCell = CellFinder.RandomClosewalkCellNear(testCell, map, 12);
+            return spawnCell.IsValid && spawnCell.InBounds(map) && spawnCell.Walkable(map);
         }
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
-            Map map = (Map)parms.target;
-            IntVec3 cell = CellFinder.RandomCell(map);
+            Map map = parms.target as Map;
+            if (map == null)
+                return false;
+
             ThingDef portalDef = DefDatabase<ThingDef>.GetNamedSilentFail("Yukari_GapPortal");
             if (portalDef == null)
                 return false;
 
+            IntVec3 cell = CellFinder.RandomCell(map);
             IntVec3 spawnCell = CellFinder.RandomClosewalkCellNear(cell, map, 12);
-            if (!spawnCell.IsValid || !spawnCell.InBounds(map))
-                spawnCell = map.Center;
+            if (!spawnCell.IsValid || !spawnCell.InBounds(map) || !spawnCell.Walkable(map))
+                return false;
 
             GenSpawn.Spawn(portalDef, spawnCell, map);
             Find.LetterStack.ReceiveLetter(
