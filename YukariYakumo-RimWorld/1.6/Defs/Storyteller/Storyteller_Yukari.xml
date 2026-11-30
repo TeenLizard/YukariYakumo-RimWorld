@@ -165,11 +165,9 @@
         <minDaysPassed>15</minDaysPassed>
         <mtbDays>15</mtbDays>
       </li>
-      <li Class="StorytellerCompProperties_OnOffCycle">
+      <li Class="StorytellerCompProperties_SingleMTB">
         <incident>OrbitalTraderArrival</incident>
-        <onDays>7</onDays>
-        <offDays>8</offDays>
-        <numIncidentsRange>1</numIncidentsRange>
+        <mtbDays>15</mtbDays>
       </li>
       <li Class="StorytellerCompProperties_Triggered">
         <incident>StrangerInBlackJoin</incident>
