@@ -1,9 +1,9 @@
 # Yukari Yakumo — RimWorld 1.6
 
-Основные файлы проекта находятся в папке **[YukariYakumo-RimWorld](./YukariYakumo-RimWorld/)**.
+Основные файлы мода находятся в папке **[YukariYakumo-RimWorld](./YukariYakumo-RimWorld/)**.
 
-- Исходники, XML, текстуры и файлы мода: внутри папки проекта.
-- Инструкция по сборке: [BUILD_RU.txt](./YukariYakumo-RimWorld/BUILD_RU.txt).
-- Отчёт и описание проекта: [README на русском](./YukariYakumo-RimWorld/README_RU.txt).
+- [Инструкция по установке и проверке](./YukariYakumo-RimWorld/BUILD_RU.txt)
+- [Описание проекта на русском](./YukariYakumo-RimWorld/README_RU.txt)
+- [Журнал изменений](./YukariYakumo-RimWorld/CHANGELOG_post_v15_dev.txt)
 
-Папка `.github` оставлена в корне репозитория, поскольку GitHub Actions требует такого расположения для автоматизации.
+Текущая версия — XML-only рассказчик: собственная DLL и компиляция не требуются. В игре ещё необходимо подтвердить загрузку Def и работу событий.
