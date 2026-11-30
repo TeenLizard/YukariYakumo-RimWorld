@@ -303,7 +303,7 @@ namespace YukariYakumo
             IncidentParms trialParms = StorytellerUtility.DefaultParmsNow(
                 IncidentCategoryDefOf.ThreatBig, map);
             trialParms.target = map;
-            trialParms.points = 900f;
+            trialParms.points = CalculateTrialPoints(map);
             return manhunters.Worker.CanFireNow(trialParms);
         }
 
@@ -320,10 +320,7 @@ namespace YukariYakumo
                 return true;
             }
 
-            float wealth = map.wealthWatcher != null ? map.wealthWatcher.WealthTotal : 0f;
-            float colonists = map.mapPawns.FreeColonistsCount;
-            float points = 220f + colonists * 65f + wealth * 0.0025f;
-            points = System.Math.Max(250f, System.Math.Min(900f, points));
+            float points = CalculateTrialPoints(map);
 
             IncidentParms trialParms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.ThreatBig, map);
             trialParms.target = map;
@@ -337,6 +334,14 @@ namespace YukariYakumo
                     LetterDefOf.ThreatBig, new TargetInfo(map.Center, map));
             }
             return executed;
+        }
+
+        private static float CalculateTrialPoints(Map map)
+        {
+            float wealth = map.wealthWatcher != null ? map.wealthWatcher.WealthTotal : 0f;
+            float colonists = map.mapPawns.FreeColonistsCount;
+            float points = 220f + colonists * 65f + wealth * 0.0025f;
+            return System.Math.Max(250f, System.Math.Min(900f, points));
         }
     }
 
