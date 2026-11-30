@@ -4,7 +4,6 @@
     <defName>YukariYakumo</defName>
     <label>Yukari Yakumo</label>
     <description>Юкари Якумо наблюдает за колонией из-за границы пространства. Она любит проверять колонистов неожиданными испытаниями, но иногда оставляет им подарки.</description>
-    <shortDescription>Хитрая повелительница границ</shortDescription>
     <portraitLarge>UI/Storytellers/YukariLarge</portraitLarge>
     <portraitTiny>UI/Storytellers/YukariTiny</portraitTiny>
     <listOrder>50</listOrder>
@@ -201,6 +200,5 @@
         <maxDaysBetweenSpecialEvents>7</maxDaysBetweenSpecialEvents>
       </li>
     </comps>
-    <category>Custom</category>
   </StorytellerDef>
 </Defs>
