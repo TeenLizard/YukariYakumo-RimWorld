@@ -2,6 +2,9 @@ name: Package Yukari storyteller mod
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
