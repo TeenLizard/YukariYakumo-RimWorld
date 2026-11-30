@@ -28,49 +28,57 @@ namespace YukariYakumo
             int minDays = System.Math.Max(1, Props.minDaysBetweenSpecialEvents);
             int maxDays = System.Math.Max(minDays, Props.maxDaysBetweenSpecialEvents);
 
-            YukariEventScheduleComponent schedule = Current.Game.GetComponent<YukariEventScheduleComponent>();
+            YukariEventScheduleComponent schedule =
+                Current.Game.GetComponent<YukariEventScheduleComponent>();
             if (schedule == null)
             {
-                Log.Error("[Yukari] Event schedule GameComponent was not initialized.");
+                Log.ErrorOnce("[Yukari] Event schedule GameComponent was not initialized.",
+                    173904821);
                 yield break;
             }
 
+            int now = Find.TickManager.TicksGame;
             if (schedule.NextEventTick < 0)
-                schedule.NextEventTick = Find.TickManager.TicksGame + minDays * GenDate.TicksPerDay;
+            {
+                schedule.NextEventTick = now +
+                    Rand.RangeInclusive(minDays, maxDays) * GenDate.TicksPerDay;
+                yield break;
+            }
 
-            if (Find.TickManager.TicksGame < schedule.NextEventTick)
+            if (now < schedule.NextEventTick)
                 yield break;
 
-            IncidentDef chosen = ChooseEvent(map);
-            // Schedule the next event even if the selected incident is unavailable.
-            // This prevents a broken/missing optional event Def from being retried every tick.
-            schedule.NextEventTick = Find.TickManager.TicksGame +
+            // Only choose incidents whose workers confirm that they can run now.
+            // This prevents the director from scheduling an event that immediately
+            // fails because, for example, there are no eligible colonists or items.
+            IncidentDef chosen = ChooseEvent(map, out IncidentParms chosenParms);
+            if (chosen == null)
+            {
+                // Retry tomorrow rather than consuming the full event interval.
+                schedule.NextEventTick = now + GenDate.TicksPerDay;
+                yield break;
+            }
+
+            schedule.NextEventTick = now +
                 Rand.RangeInclusive(minDays, maxDays) * GenDate.TicksPerDay;
 
-            if (chosen != null)
-            {
-                IncidentParms parms = GenerateParms(chosen.category, map);
-                yield return new FiringIncident(chosen, this, parms);
-            }
+            yield return new FiringIncident(chosen, this, chosenParms);
         }
 
-        private IncidentDef ChooseEvent(Map map)
+        private IncidentDef ChooseEvent(Map map, out IncidentParms chosenParms)
         {
-            // Build a weighted pool from only the event Defs that actually exist.
-            // A missing optional event must not cancel an otherwise valid event roll.
+            chosenParms = null;
+
             float wealth = map.wealthWatcher != null ? map.wealthWatcher.WealthTotal : 0f;
             float colonists = map.mapPawns.FreeColonistsCount;
-            float helpChance = (colonists < 4 ? 0.65f : 0.35f) + (wealth < 50000f ? 0.15f : 0f);
+            float helpChance = (colonists < 4 ? 0.65f : 0.35f) +
+                (wealth < 50000f ? 0.15f : 0f);
             helpChance = System.Math.Max(0.10f, System.Math.Min(0.90f, helpChance));
 
-            // Helpful events dominate when the colony is struggling. As wealth and
-            // population rise, more of the event budget shifts toward mischief.
             float giftWeight = helpChance * 0.40f;
             float presentWeight = helpChance * 0.35f;
             float cacheWeight = helpChance * 0.25f;
             float mischiefBudget = 1f - helpChance;
-            // Mischief shares add up to exactly one, keeping the intended
-            // help/mischief balance independent of the number of event Defs.
             float boundaryWeight = mischiefBudget * 0.28f;
             float misplacementWeight = mischiefBudget * 0.22f;
             float visitorsWeight = mischiefBudget * 0.27f;
@@ -79,42 +87,57 @@ namespace YukariYakumo
             float spatialLagWeight = mischiefBudget * 0.05f;
 
             List<IncidentDef> available = new List<IncidentDef>();
+            List<IncidentParms> parmsList = new List<IncidentParms>();
             List<float> weights = new List<float>();
-            AddIfAvailable("Yukari_GapIncident", giftWeight, available, weights);
-            AddIfAvailable("Yukari_Present", presentWeight, available, weights);
-            AddIfAvailable("Yukari_UnexpectedCache", cacheWeight, available, weights);
-            AddIfAvailable("Yukari_BoundarySwap", boundaryWeight, available, weights);
-            AddIfAvailable("Yukari_GapMisplacement", misplacementWeight, available, weights);
-            AddIfAvailable("Yukari_GapVisitors", visitorsWeight, available, weights);
-            AddIfAvailable("Yukari_BoundaryTrial", trialWeight, available, weights);
-            AddIfAvailable("Yukari_AnimalDisplacement", animalDisplacementWeight, available, weights);
-            AddIfAvailable("Yukari_SpatialLag", spatialLagWeight, available, weights);
+
+            AddIfFireable("Yukari_GapIncident", giftWeight, map, available, parmsList, weights);
+            AddIfFireable("Yukari_Present", presentWeight, map, available, parmsList, weights);
+            AddIfFireable("Yukari_UnexpectedCache", cacheWeight, map, available, parmsList, weights);
+            AddIfFireable("Yukari_BoundarySwap", boundaryWeight, map, available, parmsList, weights);
+            AddIfFireable("Yukari_GapMisplacement", misplacementWeight, map, available, parmsList, weights);
+            AddIfFireable("Yukari_GapVisitors", visitorsWeight, map, available, parmsList, weights);
+            AddIfFireable("Yukari_BoundaryTrial", trialWeight, map, available, parmsList, weights);
+            AddIfFireable("Yukari_AnimalDisplacement", animalDisplacementWeight, map, available, parmsList, weights);
+            AddIfFireable("Yukari_SpatialLag", spatialLagWeight, map, available, parmsList, weights);
 
             if (available.Count == 0)
                 return null;
 
             float totalWeight = 0f;
-            for (int i = 0; i < weights.Count; i++) totalWeight += weights[i];
-            if (totalWeight <= 0f)
-                return available[Rand.Range(0, available.Count)];
+            for (int i = 0; i < weights.Count; i++)
+                totalWeight += weights[i];
 
             float roll = Rand.Value * totalWeight;
             for (int i = 0; i < available.Count; i++)
             {
                 roll -= weights[i];
                 if (roll <= 0f)
+                {
+                    chosenParms = parmsList[i];
                     return available[i];
+                }
             }
+
+            chosenParms = parmsList[parmsList.Count - 1];
             return available[available.Count - 1];
         }
 
-        private static void AddIfAvailable(string defName, float weight,
-            List<IncidentDef> defs, List<float> weights)
+        private void AddIfFireable(string defName, float weight, Map map,
+            List<IncidentDef> defs, List<IncidentParms> parmsList, List<float> weights)
         {
-            if (weight <= 0f) return;
+            if (weight <= 0f)
+                return;
+
             IncidentDef def = DefDatabase<IncidentDef>.GetNamedSilentFail(defName);
-            if (def == null) return;
+            if (def == null || def.Worker == null)
+                return;
+
+            IncidentParms parms = GenerateParms(def.category, map);
+            if (parms == null || !def.Worker.CanFireNow(parms))
+                return;
+
             defs.Add(def);
+            parmsList.Add(parms);
             weights.Add(weight);
         }
     }
