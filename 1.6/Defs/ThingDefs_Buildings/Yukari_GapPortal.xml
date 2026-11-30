@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef>
+    <defName>Yukari_GapPortal</defName>
+    <label>пространственный разлом</label>
+    <description>Нестабильный проход, открытый Юкари. Никто не знает, что появится из него следующим.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0</fillPercent>
+    <selectable>true</selectable>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Yukari_GapPortal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.5,2.5)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <comps>
+      <li Class="YukariYakumo.CompProperties_GapPortal">
+        <ticksToResolve>1800</ticksToResolve>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

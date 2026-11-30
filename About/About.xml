@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Yukari Yakumo - Storyteller</name>
+  <author>ChatGPT</author>
+  <packageId>OpenAI.YukariYakumoStoryteller</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <description>Yukari Yakumo from Touhou Project as a trickster storyteller. Dynamic difficulty, balanced assistance, and boundary-themed incidents. No Anomaly DLC required.</description>
+</ModMetaData>

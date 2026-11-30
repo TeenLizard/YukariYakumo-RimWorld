@@ -1,0 +1,16 @@
+Yukari Yakumo - Storyteller
+Development notes for the next source revision
+
+Core storyteller improvements:
+- The special-event timer is now serialized with the game save.
+- Event intervals are clamped to at least one day and maxDays is never lower than minDays.
+- A missing/invalid event Def no longer causes the storyteller to retry the event every tick; the next interval is scheduled first.
+
+Compatibility goals retained:
+- RimWorld 1.6
+- No dependency on Anomaly DLC
+- Other DLC are intended to remain optional
+
+Build and in-game testing status:
+- Source changes only; DLL has not been compiled.
+- Not yet tested in RimWorld. Verify API compatibility and save/load behavior before release.

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <StorytellerDef>
+    <defName>YukariYakumo</defName>
+    <label>Yukari Yakumo</label>
+    <description>Юкари Якумо наблюдает за колонией из-за границы пространства. Она любит проверять колонистов неожиданными испытаниями, но иногда оставляет им подарки.</description>
+    <shortDescription>Хитрая повелительница границ</shortDescription>
+    <portraitLarge>UI/Storytellers/Yukari</portraitLarge>
+    <portraitTiny>UI/Storytellers/Yukari</portraitTiny>
+    <comps>
+      <li Class="YukariYakumo.StorytellerCompProperties_YukariDirector">
+        <minDaysBetweenSpecialEvents>3</minDaysBetweenSpecialEvents>
+        <maxDaysBetweenSpecialEvents>7</maxDaysBetweenSpecialEvents>
+      </li>
+    </comps>
+    <category>Custom</category>
+  </StorytellerDef>
+</Defs>
