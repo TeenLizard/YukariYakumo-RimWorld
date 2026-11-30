@@ -1,7 +1,0 @@
-C:\Users\itzzl\OneDrive\Документы\Проект по умолчанию\RimworldMods\YukariYakumo_Storyteller_RimWorld_1.6_v15_dev_source\1.6\Source\YukariYakumo\obj\Release\net472\YukariYakumo.csproj.AssemblyReference.cache
-C:\Users\itzzl\OneDrive\Документы\Проект по умолчанию\RimworldMods\YukariYakumo_Storyteller_RimWorld_1.6_v15_dev_source\1.6\Source\YukariYakumo\obj\Release\net472\YukariYakumo.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\itzzl\OneDrive\Документы\Проект по умолчанию\RimworldMods\YukariYakumo_Storyteller_RimWorld_1.6_v15_dev_source\1.6\Source\YukariYakumo\obj\Release\net472\YukariYakumo.csproj.CoreCompileInputs.cache
-C:\Users\itzzl\OneDrive\Документы\Проект по умолчанию\RimworldMods\YukariYakumo_Storyteller_RimWorld_1.6_v15_dev_source\1.6\Assemblies\net472\YukariYakumo.dll
-C:\Users\itzzl\OneDrive\Документы\Проект по умолчанию\RimworldMods\YukariYakumo_Storyteller_RimWorld_1.6_v15_dev_source\1.6\Assemblies\net472\YukariYakumo.pdb
-C:\Users\itzzl\OneDrive\Документы\Проект по умолчанию\RimworldMods\YukariYakumo_Storyteller_RimWorld_1.6_v15_dev_source\1.6\Source\YukariYakumo\obj\Release\net472\YukariYakumo.dll
-C:\Users\itzzl\OneDrive\Документы\Проект по умолчанию\RimworldMods\YukariYakumo_Storyteller_RimWorld_1.6_v15_dev_source\1.6\Source\YukariYakumo\obj\Release\net472\YukariYakumo.pdb
