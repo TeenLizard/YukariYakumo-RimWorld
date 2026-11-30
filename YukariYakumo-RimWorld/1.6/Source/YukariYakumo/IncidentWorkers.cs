@@ -160,31 +160,44 @@ namespace YukariYakumo
     {
         protected override bool CanFireNowSub(IncidentParms parms)
         {
-            return base.CanFireNowSub(parms) && parms.target is Map;
+            Map map = parms.target as Map;
+            if (!base.CanFireNowSub(parms) || map == null)
+                return false;
+
+            return CanRunVanillaIncident("VisitorGroup", IncidentCategoryDefOf.Misc, map, 0f) ||
+                (map.mapPawns.FreeColonistsCount >= 4 &&
+                 CanRunVanillaIncident("ManhunterPack", IncidentCategoryDefOf.ThreatBig, map, 350f));
         }
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
-            Map map = (Map)parms.target;
-            bool hostile = map.mapPawns.FreeColonistsCount >= 4 && Rand.Chance(0.30f);
+            Map map = parms.target as Map;
+            if (map == null)
+                return false;
+
+            bool canVisit = CanRunVanillaIncident(
+                "VisitorGroup", IncidentCategoryDefOf.Misc, map, 0f);
+            bool canBeHostile = map.mapPawns.FreeColonistsCount >= 4 &&
+                CanRunVanillaIncident(
+                    "ManhunterPack", IncidentCategoryDefOf.ThreatBig, map, 350f);
+
+            if (!canVisit && !canBeHostile)
+                return false;
+
+            bool hostile = canBeHostile && (!canVisit || Rand.Chance(0.30f));
             string vanillaDefName = hostile ? "ManhunterPack" : "VisitorGroup";
-            IncidentDef vanillaIncident = DefDatabase<IncidentDef>.GetNamedSilentFail(vanillaDefName);
-
-            if (vanillaIncident == null)
-            {
-                Find.LetterStack.ReceiveLetter(
-                    "Гости из разлома",
-                    "За границей пространства кто-то явно собирался прийти в гости, но проход закрылся раньше времени. Юкари смеётся: «В другой раз повезёт больше».",
-                    LetterDefOf.NeutralEvent, new TargetInfo(map.Center, map));
-                return true;
-            }
-
             IncidentCategoryDef category = hostile
                 ? IncidentCategoryDefOf.ThreatBig
                 : IncidentCategoryDefOf.Misc;
+            float points = hostile ? 350f : 0f;
+
+            IncidentDef vanillaIncident = DefDatabase<IncidentDef>.GetNamedSilentFail(vanillaDefName);
+            if (vanillaIncident == null || vanillaIncident.Worker == null)
+                return false;
+
             IncidentParms vanillaParms = StorytellerUtility.DefaultParmsNow(category, map);
             vanillaParms.target = map;
-            vanillaParms.points = hostile ? 350f : 0f;
+            vanillaParms.points = points;
 
             bool executed = vanillaIncident.Worker.TryExecute(vanillaParms);
             if (executed)
@@ -198,6 +211,19 @@ namespace YukariYakumo
                     new TargetInfo(map.Center, map));
             }
             return executed;
+        }
+
+        private static bool CanRunVanillaIncident(string defName,
+            IncidentCategoryDef category, Map map, float points)
+        {
+            IncidentDef incident = DefDatabase<IncidentDef>.GetNamedSilentFail(defName);
+            if (incident == null || incident.Worker == null)
+                return false;
+
+            IncidentParms vanillaParms = StorytellerUtility.DefaultParmsNow(category, map);
+            vanillaParms.target = map;
+            vanillaParms.points = points;
+            return incident.Worker.CanFireNow(vanillaParms);
         }
     }
 
@@ -256,7 +282,19 @@ namespace YukariYakumo
         protected override bool CanFireNowSub(IncidentParms parms)
         {
             Map map = parms.target as Map;
-            return base.CanFireNowSub(parms) && map != null && map.mapPawns.FreeColonistsCount >= 3;
+            if (!base.CanFireNowSub(parms) || map == null ||
+                map.mapPawns.FreeColonistsCount < 3)
+                return false;
+
+            IncidentDef manhunters = DefDatabase<IncidentDef>.GetNamedSilentFail("ManhunterPack");
+            if (manhunters == null || manhunters.Worker == null)
+                return false;
+
+            IncidentParms trialParms = StorytellerUtility.DefaultParmsNow(
+                IncidentCategoryDefOf.ThreatBig, map);
+            trialParms.target = map;
+            trialParms.points = 900f;
+            return manhunters.Worker.CanFireNow(trialParms);
         }
 
         protected override bool TryExecuteWorker(IncidentParms parms)
