@@ -25,10 +25,77 @@ jobs:
           test -f YukariYakumo-RimWorld/1.6/Defs/Storyteller/Storyteller_Yukari.xml
           test -f YukariYakumo-RimWorld/1.6/Textures/UI/Storytellers/YukariLarge.png
           test -f YukariYakumo-RimWorld/1.6/Textures/UI/Storytellers/YukariTiny.png
-          if find YukariYakumo-RimWorld -type f \( -name '*.dll' -o -name '*.pdb' \) | grep -q .; then
+          if find YukariYakumo-RimWorld -type f \\( -name '*.dll' -o -name '*.pdb' \\) | grep -q .; then
             echo "::error::Unexpected compiled assembly found in XML-only mod."
             exit 1
           fi
+
+      - name: Validate XML and storyteller configuration
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import xml.etree.ElementTree as ET
+
+          root = pathlib.Path("YukariYakumo-RimWorld")
+          xml_files = sorted(root.rglob("*.xml"))
+          if not xml_files:
+              raise SystemExit("No XML files found")
+
+          for path in xml_files:
+              try:
+                  ET.parse(path)
+              except ET.ParseError as exc:
+                  raise SystemExit(f"Invalid XML in {path}: {exc}")
+
+          storyteller_path = root / "1.6/Defs/Storyteller/Storyteller_Yukari.xml"
+          tree = ET.parse(storyteller_path)
+          storyteller = tree.find("./StorytellerDef")
+          if storyteller is None or storyteller.findtext("defName") != "YukariYakumo":
+              raise SystemExit("YukariYakumo StorytellerDef is missing or has an incorrect defName")
+
+          comps = storyteller.find("comps")
+          if comps is None:
+              raise SystemExit("StorytellerDef has no comps list")
+
+          valid_classes = {
+              "StorytellerCompProperties_ClassicIntro",
+              "StorytellerCompProperties_OnOffCycle",
+              "StorytellerCompProperties_ThreatsGenerator",
+              "StorytellerCompProperties_CategoryMTB",
+              "StorytellerCompProperties_ShipChunkDrop",
+              "StorytellerCompProperties_Disease",
+              "StorytellerCompProperties_FactionInteraction",
+              "StorytellerCompProperties_CategoryIndividualMTBByBiome",
+              "StorytellerCompProperties_RandomQuest",
+              "StorytellerCompProperties_SingleMTB",
+              "StorytellerCompProperties_Triggered",
+          }
+          for comp in comps.findall("li"):
+              class_name = comp.get("Class")
+              if class_name not in valid_classes:
+                  raise SystemExit(f"Unexpected storyteller component class: {class_name}")
+
+          orbital = [
+              comp for comp in comps.findall("li")
+              if comp.findtext("incident") == "OrbitalTraderArrival"
+          ]
+          if len(orbital) != 1 or orbital[0].get("Class") != "StorytellerCompProperties_SingleMTB":
+              raise SystemExit("OrbitalTraderArrival must use exactly one SingleMTB component")
+          if orbital[0].findtext("mtbDays") is None:
+              raise SystemExit("Orbital trader SingleMTB component is missing mtbDays")
+
+          for language in ("English", "Russian"):
+              loc = root / f"1.6/Languages/{language}/DefInjected/StorytellerDef/Storyteller_Yukari.xml"
+              if not loc.is_file():
+                  raise SystemExit(f"Missing {language} storyteller localization")
+              loc_root = ET.parse(loc).getroot()
+              for key in ("YukariYakumo.label", "YukariYakumo.description"):
+                  if loc_root.find(key) is None:
+                      raise SystemExit(f"Missing localization key {key} in {language}")
+
+          print(f"Validated {len(xml_files)} XML files and Yukari storyteller component configuration.")
+          PY
 
       - name: Create installable ZIP
         shell: bash
