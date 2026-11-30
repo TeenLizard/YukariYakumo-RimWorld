@@ -3,16 +3,12 @@
   <StorytellerDef ParentName="BaseStoryteller">
     <defName>YukariYakumo</defName>
     <label>Yukari Yakumo</label>
-    <description>Юкари Якумо наблюдает за колонией из-за границы пространства. Она любит проверять колонистов неожиданными испытаниями, но иногда оставляет им подарки.</description>
+    <description>Юкари Якумо наблюдает за колонией из-за границы пространства. Она поддерживает привычный ход жизни колонии, чередуя угрозы, передышки и возможности.</description>
     <portraitLarge>UI/Storytellers/YukariLarge</portraitLarge>
     <portraitTiny>UI/Storytellers/YukariTiny</portraitTiny>
     <listOrder>50</listOrder>
-
     <comps>
-      <!-- Standard introduction and colony events. These preserve the normal RimWorld story flow. -->
       <li Class="StorytellerCompProperties_ClassicIntro"/>
-
-      <!-- Home-map major threats, using the Cassandra-style rhythm as a stable baseline. -->
       <li Class="StorytellerCompProperties_OnOffCycle">
         <category>ThreatBig</category>
         <minDaysPassed>11.0</minDaysPassed>
@@ -51,8 +47,6 @@
           </points>
         </acceptPercentFactorPerThreatPointsCurve>
       </li>
-
-      <!-- Ordinary home-map events and ship chunks. -->
       <li Class="StorytellerCompProperties_CategoryMTB">
         <category>Misc</category>
         <allowedTargetTags>
@@ -62,8 +56,6 @@
         <mtbDays>4.8</mtbDays>
       </li>
       <li Class="StorytellerCompProperties_ShipChunkDrop"/>
-
-      <!-- Human and animal diseases; these are vanilla incident categories, not Anomaly content. -->
       <li Class="StorytellerCompProperties_Disease">
         <category>DiseaseHuman</category>
         <minDaysPassed>9</minDaysPassed>
@@ -72,8 +64,6 @@
         <category>DiseaseAnimal</category>
         <minDaysPassed>9</minDaysPassed>
       </li>
-
-      <!-- Allied raids, traders, visitors and travelers. -->
       <li Class="StorytellerCompProperties_FactionInteraction">
         <incident>RaidFriendly</incident>
         <baseIncidentsPerYear>15</baseIncidentsPerYear>
@@ -108,8 +98,6 @@
           <li>Map_PlayerHome</li>
         </allowedTargetTags>
       </li>
-
-      <!-- Caravan and temporary-map incidents. -->
       <li Class="StorytellerCompProperties_CategoryIndividualMTBByBiome">
         <category>Misc</category>
         <allowedTargetTags>
@@ -133,8 +121,6 @@
           <li>Map_TempIncident</li>
         </allowedTargetTags>
       </li>
-
-      <!-- Quests without Royalty. -->
       <li Class="StorytellerCompProperties_RandomQuest">
         <category>GiveQuest</category>
         <allowedTargetTags>
@@ -153,8 +139,6 @@
           <li>Ludeon.RimWorld.Royalty</li>
         </disableIfAnyModActive>
       </li>
-
-      <!-- Royalty quests are enabled only when the DLC is active. -->
       <li Class="StorytellerCompProperties_RandomQuest">
         <category>GiveQuest</category>
         <allowedTargetTags>
@@ -173,8 +157,6 @@
           <li>Ludeon.RimWorld.Royalty</li>
         </enableIfAnyModActive>
       </li>
-
-      <!-- World events and orbital traders. -->
       <li Class="StorytellerCompProperties_CategoryMTB">
         <category>Misc</category>
         <allowedTargetTags>
@@ -192,12 +174,6 @@
       <li Class="StorytellerCompProperties_Triggered">
         <incident>StrangerInBlackJoin</incident>
         <delayTicks>180</delayTicks>
-      </li>
-
-      <!-- Yukari's custom boundary events, independent from the vanilla incident cadence. -->
-      <li Class="YukariYakumo.StorytellerCompProperties_YukariDirector">
-        <minDaysBetweenSpecialEvents>3</minDaysBetweenSpecialEvents>
-        <maxDaysBetweenSpecialEvents>7</maxDaysBetweenSpecialEvents>
       </li>
     </comps>
   </StorytellerDef>
