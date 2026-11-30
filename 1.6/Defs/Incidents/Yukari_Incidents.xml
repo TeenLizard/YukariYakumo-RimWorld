@@ -5,7 +5,7 @@
     <label>разлом Юкари</label>
     <category>Misc</category>
     <workerClass>YukariYakumo.IncidentWorker_GapIncident</workerClass>
-    <iconPath>UI/Incidents/Yukari_GapIncident</iconPath>
+    <iconPath>UI/Events/GapIncident</iconPath>
     <baseChance>0</baseChance>
     <letterLabel>Разлом в пространстве</letterLabel>
     <letterDef>PositiveEvent</letterDef>
@@ -15,7 +15,7 @@
     <label>перестановка границ</label>
     <category>Misc</category>
     <workerClass>YukariYakumo.IncidentWorker_BoundarySwap</workerClass>
-    <iconPath>UI/Incidents/Yukari_BoundarySwap</iconPath>
+    <iconPath>UI/Events/BoundarySwap</iconPath>
     <baseChance>0</baseChance>
     <letterLabel>Странность на границе</letterLabel>
     <letterDef>NeutralEvent</letterDef>
@@ -25,7 +25,7 @@
     <label>подарок Юкари</label>
     <category>Misc</category>
     <workerClass>YukariYakumo.IncidentWorker_YukariPresent</workerClass>
-    <iconPath>UI/Incidents/Yukari_Present</iconPath>
+    <iconPath>UI/Events/YukariPresent</iconPath>
     <baseChance>0</baseChance>
     <letterLabel>Подарок из-за границы</letterLabel>
     <letterDef>PositiveEvent</letterDef>
@@ -47,7 +47,7 @@
     <label>неожиданный тайник</label>
     <category>Misc</category>
     <workerClass>YukariYakumo.IncidentWorker_UnexpectedCache</workerClass>
-    <iconPath>UI/Incidents/Yukari_Present</iconPath>
+    <iconPath>UI/Events/YukariPresent</iconPath>
     <baseChance>0</baseChance>
     <letterLabel>Тайник из-за границы</letterLabel>
     <letterDef>PositiveEvent</letterDef>
@@ -57,7 +57,7 @@
     <label>испытание границы</label>
     <category>ThreatBig</category>
     <workerClass>YukariYakumo.IncidentWorker_BoundaryTrial</workerClass>
-    <iconPath>UI/Incidents/Yukari_BoundarySwap</iconPath>
+    <iconPath>UI/Events/BoundarySwap</iconPath>
     <baseChance>0</baseChance>
     <letterLabel>Испытание Юкари</letterLabel>
     <letterDef>ThreatBig</letterDef>
@@ -68,7 +68,7 @@
     <label>перестановка вещей</label>
     <category>Misc</category>
     <workerClass>YukariYakumo.IncidentWorker_GapMisplacement</workerClass>
-    <iconPath>UI/Incidents/Yukari_BoundarySwap</iconPath>
+    <iconPath>UI/Events/BoundarySwap</iconPath>
     <baseChance>0</baseChance>
     <letterLabel>Вещи не на своих местах</letterLabel>
     <letterDef>NeutralEvent</letterDef>
@@ -79,7 +79,7 @@
     <label>перемещение животных</label>
     <category>Misc</category>
     <workerClass>YukariYakumo.IncidentWorker_AnimalDisplacement</workerClass>
-    <iconPath>UI/Incidents/Yukari_BoundarySwap</iconPath>
+    <iconPath>UI/Events/BoundarySwap</iconPath>
     <baseChance>0</baseChance>
     <letterLabel>Животные пересекли границу</letterLabel>
     <letterDef>NeutralEvent</letterDef>
@@ -91,7 +91,7 @@
     <label>пространственное запаздывание</label>
     <category>Misc</category>
     <workerClass>YukariYakumo.IncidentWorker_SpatialLag</workerClass>
-    <iconPath>UI/Incidents/Yukari_BoundarySwap</iconPath>
+    <iconPath>UI/Events/BoundarySwap</iconPath>
     <baseChance>0</baseChance>
     <letterLabel>Пространство запаздывает</letterLabel>
     <letterDef>NegativeEvent</letterDef>
