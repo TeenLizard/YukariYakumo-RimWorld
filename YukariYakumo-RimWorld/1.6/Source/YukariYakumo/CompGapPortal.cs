@@ -157,12 +157,12 @@ namespace YukariYakumo
         private void SpawnAnimals(Map map, IntVec3 cell)
         {
             IncidentDef manhunters = DefDatabase<IncidentDef>.GetNamedSilentFail("ManhunterPack");
-            if (manhunters != null)
+            if (manhunters != null && manhunters.Worker != null)
             {
                 IncidentParms parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.ThreatBig, map);
                 parms.target = map;
                 parms.points = 250f;
-                if (manhunters.Worker.TryExecute(parms))
+                if (manhunters.Worker.CanFireNow(parms) && manhunters.Worker.TryExecute(parms))
                 {
                     SendLetter(map, cell, "Нежеланные гости",
                         "Из разлома вырвались разъярённые животные! «Ой. Кажется, это была не та сторона», — смеётся Юкари.",
