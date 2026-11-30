@@ -25,7 +25,7 @@ jobs:
           test -f YukariYakumo-RimWorld/1.6/Defs/Storyteller/Storyteller_Yukari.xml
           test -f YukariYakumo-RimWorld/1.6/Textures/UI/Storytellers/YukariLarge.png
           test -f YukariYakumo-RimWorld/1.6/Textures/UI/Storytellers/YukariTiny.png
-          if find YukariYakumo-RimWorld -type f \\( -name '*.dll' -o -name '*.pdb' \\) | grep -q .; then
+          if find YukariYakumo-RimWorld -type f \( -name '*.dll' -o -name '*.pdb' \) | grep -q .; then
             echo "::error::Unexpected compiled assembly found in XML-only mod."
             exit 1
           fi
