@@ -17,8 +17,6 @@ namespace YukariYakumo
 
     public class StorytellerComp_YukariDirector : StorytellerComp
     {
-        private int nextEventTick = -1;
-
         private StorytellerCompProperties_YukariDirector Props =>
             (StorytellerCompProperties_YukariDirector)props;
 
@@ -30,16 +28,23 @@ namespace YukariYakumo
             int minDays = System.Math.Max(1, Props.minDaysBetweenSpecialEvents);
             int maxDays = System.Math.Max(minDays, Props.maxDaysBetweenSpecialEvents);
 
-            if (nextEventTick < 0)
-                nextEventTick = Find.TickManager.TicksGame + minDays * GenDate.TicksPerDay;
+            YukariEventScheduleComponent schedule = Current.Game.GetComponent<YukariEventScheduleComponent>();
+            if (schedule == null)
+            {
+                Log.Error("[Yukari] Event schedule GameComponent was not initialized.");
+                yield break;
+            }
 
-            if (Find.TickManager.TicksGame < nextEventTick)
+            if (schedule.NextEventTick < 0)
+                schedule.NextEventTick = Find.TickManager.TicksGame + minDays * GenDate.TicksPerDay;
+
+            if (Find.TickManager.TicksGame < schedule.NextEventTick)
                 yield break;
 
             IncidentDef chosen = ChooseEvent(map);
             // Schedule the next event even if the selected incident is unavailable.
             // This prevents a broken/missing optional event Def from being retried every tick.
-            nextEventTick = Find.TickManager.TicksGame +
+            schedule.NextEventTick = Find.TickManager.TicksGame +
                 Rand.RangeInclusive(minDays, maxDays) * GenDate.TicksPerDay;
 
             if (chosen != null)
