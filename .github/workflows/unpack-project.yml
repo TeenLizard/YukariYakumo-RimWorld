@@ -36,8 +36,7 @@ jobs:
             source_dir=".unpack-temp"
           fi
           rsync -a --exclude='.git/' --exclude='.github/workflows/unpack-project.yml' "$source_dir"/ ./
-          chmod -R u+rwX .unpack-temp
-          rm -rf .unpack-temp
+          sudo rm -rf .unpack-temp
 
       - name: Commit extracted project
         shell: bash
