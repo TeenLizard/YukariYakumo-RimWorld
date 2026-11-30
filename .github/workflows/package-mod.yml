@@ -34,8 +34,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cd YukariYakumo-RimWorld
-          zip -qr ../YukariYakumo_RimWorld_1.6_XML_Storyteller.zip .
+          zip -qr YukariYakumo_RimWorld_1.6_XML_Storyteller.zip YukariYakumo-RimWorld
 
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
