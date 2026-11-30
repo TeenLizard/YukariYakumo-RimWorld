@@ -17,9 +17,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -t archives < <(find . -maxdepth 2 -type f -iname '*.zip' -not -path './.git/*')
+          mapfile -t archives < <(find . -maxdepth 3 -type f -iname '*.zip' -not -path './.git/*')
           if [ "${#archives[@]}" -eq 0 ]; then
-            echo "::error::No ZIP archive found in the repository root or one directory below."
+            echo "::error::No ZIP archive found in the repository or project folder."
             exit 1
           fi
           if [ "${#archives[@]}" -gt 1 ]; then
@@ -35,7 +35,8 @@ jobs:
           else
             source_dir=".unpack-temp"
           fi
-          rsync -a --exclude='.git/' --exclude='.github/workflows/unpack-project.yml' "$source_dir"/ ./
+          mkdir -p YukariYakumo-RimWorld
+          rsync -a --exclude='.git/' --exclude='.github/workflows/unpack-project.yml' "$source_dir"/ YukariYakumo-RimWorld/
           sudo rm -rf .unpack-temp
 
       - name: Commit extracted project
